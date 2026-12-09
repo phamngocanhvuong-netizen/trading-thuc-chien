@@ -1,5 +1,5 @@
 /* ==========================================================
-   Trading Thực Chiến — Ứng dụng chính (SPA, điều hướng bằng hash)
+   Mê Đầu Tư — Ứng dụng chính (SPA, điều hướng bằng hash)
    Routes:
      #/                         Trang chủ
      #/courses                  Danh sách khóa học
@@ -9,7 +9,7 @@
    ========================================================== */
 (function () {
   const app = document.getElementById('app');
-  const LV = { 1: 'Cơ bản', 2: 'Trung cấp', 3: 'Nâng cao' };
+  const LV = { 1: 'Cơ bản', 2: 'Trung cấp', 3: 'Nâng cao', 4: 'Chuyên sâu' };
   const TABS = [
     { id: 'theory', label: 'Lý thuyết', long: 'Kiến thức lý thuyết' },
     { id: 'practice', label: 'Vận dụng', long: 'Vận dụng vào trading' },
@@ -60,8 +60,48 @@
     return `<div><div class="progress-label"><span>${label || 'Tiến độ'}</span><span>${right != null ? right : pct + '%'}</span></div>` +
       `<div class="progress"><i style="width:${pct}%"></i></div></div>`;
   }
+  // Trên điện thoại biểu đồ cuộn ngang: mở sẵn ở phía nến mới nhất (bên phải, có trục giá)
+  const narrow = window.matchMedia('(max-width: 720px)');
+  function alignCharts(root) {
+    if (!narrow.matches) return;
+    root.querySelectorAll('.chart-wrap').forEach((w) => {
+      const f = parseFloat(w.dataset.focus);
+      w.scrollLeft = isNaN(f) ? w.scrollWidth : f * w.scrollWidth - w.clientWidth / 2;
+    });
+  }
+
+  // Vị trí "điểm chính" của biểu đồ (0..1 theo chiều ngang): điểm vào lệnh nếu có,
+  // nếu không thì trung bình các nến được khoanh/đánh dấu.
+  function chartFocus(spec) {
+    try {
+      const b = TTChart.build(spec), N = b.candles.length;
+      const xi = (ref) => {
+        if (typeof ref === 'number') return ref;
+        if (ref === 'end') return N - 1;
+        if (ref === 'start') return 0;
+        const m = String(ref).match(/^([A-Za-z_]\w*|\d+)([+-]\d+(?:\.\d+)?)?$/);
+        if (!m) return null;
+        const base = /^\d+$/.test(m[1]) ? +m[1] : b.marks[m[1]];
+        return base === undefined ? null : base + (m[2] ? parseFloat(m[2]) : 0);
+      };
+      const ann = spec.ann || [];
+      const trade = ann.find((a) => a.type === 'trade');
+      let xs;
+      if (trade) xs = [xi(trade.x1)];
+      else xs = ann.filter((a) => a.type === 'box' || a.type === 'point' || a.type === 'vnote')
+        .map((a) => xi(a.type === 'point' ? String(a.at).slice(0, String(a.at).lastIndexOf('.')) : (a.x1 !== undefined ? a.x1 : a.x)));
+      xs = xs.filter((v) => v !== null && !isNaN(v));
+      if (!xs.length) return null;
+      const avg = xs.reduce((s, v) => s + v, 0) / xs.length;
+      return Math.min(1, Math.max(0, (avg + 0.5) / N));
+    } catch (e) { return null; }
+  }
+
   function chartBlock(spec, legend) {
-    return `<div class="chart-wrap">${TTChart.render(spec)}</div>${TTChart.legend(legend)}`;
+    const focus = chartFocus(spec);
+    return `<div class="chart-wrap"${focus === null ? '' : ` data-focus="${focus.toFixed(3)}"`}>${TTChart.render(spec)}</div>` +
+      `<p class="chart-hint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vuốt ngang để xem toàn bộ biểu đồ</p>` +
+      TTChart.legend(legend);
   }
 
   function courseCard(c) {
@@ -81,7 +121,7 @@
         <div class="cc-body">
           <div class="cc-meta">
             <span class="badge">${count} bài học</span>
-            <span class="badge">Cơ bản → Nâng cao</span>
+            <span class="badge">Cơ bản → Chuyên sâu</span>
             ${ready ? `<span class="badge">${st.exTotal} bài tập</span>` : '<span class="badge soon">Sắp ra mắt</span>'}
           </div>
           ${ready ? progressBar(st.pct, 'Tiến độ', `${st.done}/${st.total} bài`) : '<p class="muted" style="margin:0;font-size:14.5px">Nội dung đang được biên soạn.</p>'}
@@ -186,7 +226,7 @@
           <ol class="outline-list">${c.outline.map((t) => `<li>${t}</li>`).join('')}</ol>
         </div>`;
     } else {
-      body = [1, 2, 3].map((lv) => {
+      body = [1, 2, 3, 4].map((lv) => {
         const items = ls.map((l, i) => ({ l, i })).filter((x) => x.l.level === lv);
         if (!items.length) return '';
         return `<div class="level-group">
@@ -220,7 +260,7 @@
           <div class="banner-meta">
             <span class="badge">${ls.length || c.outline.length} bài học</span>
             ${ls.length ? `<span class="badge">${st.exTotal} bài tập</span>` : '<span class="badge">Sắp ra mắt</span>'}
-            <span class="badge">Cơ bản → Nâng cao</span>
+            <span class="badge">Cơ bản → Chuyên sâu</span>
           </div>
           ${ls.length ? `<div class="banner-progress">${progressBar(st.pct, 'Tiến độ khóa học', `${st.done}/${st.total} bài`)}</div>
           <div style="margin-top:18px"><a class="btn btn-light" href="#/lesson/${cid}/${next.id}/theory">${st.done ? 'Học tiếp' : 'Bắt đầu bài 1'}</a></div>` : ''}
@@ -254,7 +294,7 @@
     if (tab === 'theory') content = `<div class="panel">${l.theory}</div>`;
     if (tab === 'practice') content = `<div class="panel">${l.practice}</div>`;
     if (tab === 'examples') {
-      content = `<div class="panel">
+      content = `<div class="panel panel-flat-sm">
         <p class="muted" style="margin-bottom:20px">Quan sát biểu đồ, đối chiếu với chú thích và đọc phân tích từng bước bên dưới.</p>
         ${(l.examples || []).map((e, i) => `
           <div class="example">
@@ -268,7 +308,7 @@
           </div>`).join('')}
       </div>`;
     }
-    if (tab === 'exercises') content = `<div class="panel" id="ex-panel">${exercisesHTML(cid, l)}</div>`;
+    if (tab === 'exercises') content = `<div class="panel panel-flat-sm" id="ex-panel">${exercisesHTML(cid, l)}</div>`;
 
     const prevTab = tIdx > 0 ? TABS[tIdx - 1] : null;
     const nextTab = tIdx < TABS.length - 1 ? TABS[tIdx + 1] : null;
@@ -403,6 +443,7 @@
     else if (parts[0] === 'progress') { html = viewProgress(); nav = 'progress'; }
     else html = viewNotFound();
     app.innerHTML = html;
+    alignCharts(app);
     document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === nav));
     window.scrollTo(0, 0);
   }
@@ -421,7 +462,11 @@
       state.ans[cid + '/' + lid + '/' + i] = +el.dataset.opt;
       save(state);
       const card = document.getElementById('ex-' + i);
+      const oldWrap = card.querySelector('.chart-wrap');
+      const keepScroll = oldWrap ? oldWrap.scrollLeft : null;
       card.outerHTML = exerciseCard(cid, l, l.exercises[i], i);
+      const newWrap = document.querySelector('#ex-' + i + ' .chart-wrap');
+      if (newWrap && keepScroll !== null) newWrap.scrollLeft = keepScroll;
       document.getElementById('ex-summary').innerHTML = exSummaryHTML(cid, l);
     }
     if (act === 'reset-ex') {
@@ -430,6 +475,7 @@
       save(state);
       const l = lessonsOf(cid).find((x) => x.id === lid);
       document.getElementById('ex-panel').innerHTML = exercisesHTML(cid, l);
+      alignCharts(document.getElementById('ex-panel'));
     }
     if (act === 'toggle-done') {
       const k = el.dataset.key;

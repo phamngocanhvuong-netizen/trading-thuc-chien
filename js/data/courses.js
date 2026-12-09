@@ -66,3 +66,32 @@ window.TT_COURSES = [
     outline: []
   }
 ];
+
+/* Mở rộng một bài học đã có:
+   - theory: chèn trước khung "Tóm tắt bài học" (nếu có), ngược lại nối vào cuối
+   - practice: nối vào cuối
+   - examples / exercises: thêm vào cuối (giữ nguyên chỉ số bài tập cũ để không lệch đáp án đã lưu) */
+window.TT_EXTEND = function (cid, lid, add) {
+  const l = (window.TT_LESSONS[cid] || []).find((x) => x.id === lid);
+  if (!l) { console.warn('TT_EXTEND: không tìm thấy bài', cid, lid); return; }
+  if (add.theory) {
+    const k = l.theory.lastIndexOf('<div class="summary-box">');
+    l.theory = k < 0 ? l.theory + add.theory : l.theory.slice(0, k) + add.theory + l.theory.slice(k);
+  }
+  if (add.practice) l.practice += add.practice;
+  if (add.examples) l.examples = (l.examples || []).concat(add.examples.map((x) => Object.assign({ _plus: true }, x)));
+  if (add.exercises) l.exercises = (l.exercises || []).concat(add.exercises.map((x) => Object.assign({ _plus: true }, x)));
+  if (add.duration) l.duration = add.duration;
+};
+
+/* Trộn thứ tự phương án của bài tập mới theo một hoán vị cố định (băm từ nội dung câu hỏi),
+   để đáp án đúng không dồn vào một vị trí. Kết quả luôn giống nhau giữa các lần tải trang. */
+window.TT_MIX = function (list) {
+  return list.map((e) => {
+    let h = 2166136261;
+    for (let i = 0; i < e.q.length; i++) { h ^= e.q.charCodeAt(i); h = Math.imul(h, 16777619); }
+    const n = e.options.length, idx = e.options.map((_, i) => i);
+    for (let i = n - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 13), 1597334677); const j = (h >>> 0) % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    return Object.assign({}, e, { options: idx.map((k) => e.options[k]), answer: idx.indexOf(e.answer) });
+  });
+};

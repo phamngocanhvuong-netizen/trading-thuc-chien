@@ -1,5 +1,5 @@
 /* ==========================================================
-   Trading Thực Chiến — Giao diện chính
+   Mê Đầu Tư — Giao diện chính
    Màu chủ đạo: Xanh dương đậm + Trắng
    ========================================================== */
 :root {
@@ -13,14 +13,15 @@
   --white:    #FFFFFF;
   --ink:      #0F1E3A;
   --ink-2:    #43506A;
-  --muted:    #7A869E;
+  --muted:    #5F6B82;
   --line:     #E2E8F2;
-  --green:    #12A150;
+  --green:    #0B8040;
   --green-bg: #E7F7EE;
-  --red:      #DC2E3E;
+  --red:      #C42434;
   --red-bg:   #FDECEE;
-  --amber:    #D98A00;
+  --amber:    #9A5B00;
   --amber-bg: #FFF5E0;
+  --topbar-h: 72px;
   --radius:   14px;
   --radius-sm: 10px;
   --shadow:   0 1px 2px rgba(10, 42, 102, .06), 0 6px 20px rgba(10, 42, 102, .06);
@@ -55,11 +56,18 @@ p { margin: 0 0 1em; }
   position: sticky; top: 0; z-index: 50;
   box-shadow: 0 2px 12px rgba(6, 26, 64, .25);
 }
-.topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-size: 19px; }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; height: var(--topbar-h); }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--white); font-size: 24px; line-height: 1; }
 .brand:hover { text-decoration: none; }
-.brand-logo { display: flex; }
-.brand-name b { font-weight: 800; color: #9CC0FF; }
+.brand-logo { display: flex; filter: drop-shadow(0 2px 6px rgba(108, 180, 255, .35)); }
+.brand-logo svg { width: 46px; height: 46px; }
+.brand-name { font-weight: 800; letter-spacing: .3px; white-space: nowrap; }
+@media (max-width: 380px) {
+  .brand-name { font-size: 17px !important; }
+  .brand-logo svg { width: 34px !important; height: 34px !important; }
+  .nav a { padding: 8px 7px !important; font-size: 13.5px !important; }
+}
+.footer .tagline { color: inherit; opacity: .8; }
 .nav { display: flex; gap: 4px; }
 .nav a {
   color: rgba(255,255,255,.82); padding: 8px 14px; border-radius: 8px;
@@ -101,6 +109,7 @@ p { margin: 0 0 1em; }
 .badge.lv1 { background: var(--green-bg); color: var(--green); }
 .badge.lv2 { background: var(--amber-bg); color: var(--amber); }
 .badge.lv3 { background: var(--red-bg); color: var(--red); }
+.badge.lv4 { background: #EEE9FB; color: #4B2A9A; }
 .badge.soon { background: #EEF1F6; color: var(--muted); }
 .badge.done { background: var(--green-bg); color: var(--green); }
 
@@ -230,7 +239,7 @@ p { margin: 0 0 1em; }
 .lesson-layout { display: grid; grid-template-columns: 290px 1fr; gap: 24px; padding-top: 24px; align-items: start; }
 .sidebar {
   background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
-  position: sticky; top: 84px; max-height: calc(100vh - 104px); overflow: auto;
+  position: sticky; top: calc(var(--topbar-h) + 20px); max-height: calc(100vh - var(--topbar-h) - 40px); overflow: auto;
 }
 .sidebar-head { padding: 16px 18px; border-bottom: 1px solid var(--line); }
 .sidebar-head a { font-size: 13px; }
@@ -261,7 +270,7 @@ p { margin: 0 0 1em; }
 
 .tabs {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-  margin: 16px 0; position: sticky; top: 64px; z-index: 10;
+  margin: 16px 0; position: sticky; top: var(--topbar-h); z-index: 10;
   background: var(--blue-50); padding: 8px 0;
 }
 .tab {
@@ -424,7 +433,44 @@ p { margin: 0 0 1em; }
   .lesson-row { padding: 14px; gap: 12px; }
   .lr-side .badge { display: none; }
   .nav a { padding: 8px 9px; font-size: 14px; }
-  .brand-name { font-size: 16px; }
+  .brand-name { font-size: 19px; }
+  .brand { gap: 9px; }
+  .brand-logo svg { width: 38px; height: 38px; }
+  :root { --topbar-h: 64px; }
 }
 .sidebar-toggle { display: none; }
 @media (max-width: 980px) { .sidebar-toggle { display: inline-flex; margin-top: 4px; } }
+
+/* ---------- Tối ưu điện thoại (chỉ áp dụng màn hình hẹp, không ảnh hưởng bản máy tính) ---------- */
+.chart-hint { display: none; }
+@media (max-width: 720px) {
+  /* Biểu đồ giữ kích thước đọc được, vuốt ngang để xem hết */
+  .chart-wrap { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .chart-wrap svg { width: 720px; max-width: none; }
+  .chart-hint {
+    display: flex; align-items: center; gap: 6px;
+    margin: 8px 2px 0; font-size: 13px; color: var(--ink-2);
+  }
+  .chart-hint svg { flex: none; color: var(--blue-500); }
+
+  /* Ví dụ & Bài tập: bỏ lớp khung ngoài để nội dung rộng hơn */
+  .panel-flat-sm { background: transparent; border: 0; padding: 0; }
+  .panel-flat-sm > .muted { padding: 0 2px; }
+  .panel-flat-sm .example, .panel-flat-sm .ex-card { background: var(--white); }
+  .example-head { padding: 14px 16px; }
+  .example-body { padding: 14px 12px; }
+  .ex-card { padding: 16px 14px; }
+  .ex-summary { padding: 14px 16px; }
+
+  /* Thanh menu: không gãy chữ, vùng chạm đủ cao */
+  .nav { gap: 2px; }
+  .nav a { padding: 12px 10px; white-space: nowrap; }
+
+  /* Link quay lại / breadcrumb: vùng chạm đủ lớn */
+  .breadcrumb a, .sidebar-head > a { display: inline-block; padding: 12px 0; }
+  .breadcrumb { margin-bottom: 4px; }
+}
+@media (max-width: 480px) {
+  /* Logo đã dẫn về trang chủ nên ẩn mục "Trang chủ" để thanh menu thoáng */
+  .nav a[data-nav="home"] { display: none; }
+}

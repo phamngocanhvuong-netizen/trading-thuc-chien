@@ -1,4 +1,4 @@
-# Trading Thực Chiến
+# Mê Đầu Tư
 
 Web app học trading với 4 khóa học, sắp xếp từ cơ bản đến nâng cao:
 
