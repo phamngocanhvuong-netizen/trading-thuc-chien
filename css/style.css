@@ -75,7 +75,7 @@ p { margin: 0 0 1em; }
 /* ---------- Footer ---------- */
 .footer { background: var(--white); border-top: 1px solid var(--line); margin-top: 48px; }
 .footer-inner b { font-family: var(--font-brand); font-weight: 600; color: var(--navy-800); }
-.footer .slogan { color: var(--muted); letter-spacing: .2px; }
+.footer .slogan { color: var(--ink-2); letter-spacing: .2px; }
 .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 18px 20px; font-size: 14px; color: var(--ink-2); }
 
 /* ---------- Buttons ---------- */
