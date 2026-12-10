@@ -9,7 +9,7 @@ const vm = require('vm');
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]).filter((s) => !/app\.js$/.test(s));
+const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1].replace(/\?.*$/, '')).filter((s) => !/app\.js$/.test(s));
 
 const warns = [];
 const ctx = { window: {}, console: { warn: (...a) => warns.push(a.join(' ')), log: console.log } };

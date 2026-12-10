@@ -64,5 +64,13 @@ window.TT_COURSES = [
     desc: 'Hệ thống kiến thức ICT/SMC từ nền tảng đến nâng cao: cấu trúc thị trường, BOS/CHoCH, thanh khoản, Premium/Discount, Fair Value Gap, Order Block, Killzones, Power of 3, phân tích đa khung và mô hình vào lệnh hoàn chỉnh.',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
     outline: []
+  },
+  {
+    id: 'order-flow',
+    title: 'Order Flow – Footprint Chart',
+    short: 'Nhìn vào bên trong cây nến: ai đang mua, ai đang bán',
+    desc: 'Đọc dòng lệnh thực tế qua Footprint Chart: Bid × Ask từng mức giá, Delta và CVD, Imbalance, hấp thụ, đấu giá dang dở, Volume Profile, rồi ghép thành mô hình vào lệnh có bối cảnh và quản trị rủi ro rõ ràng.',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="12" y1="3" x2="12" y2="21"/></svg>',
+    outline: []
   }
 ];

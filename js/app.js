@@ -121,7 +121,7 @@
         <div class="container hero-inner">
           <div>
             <h1>Học trading bài bản.<br><span>Thực chiến</span> trên biểu đồ.</h1>
-            <p class="lead">Lộ trình từ cơ bản đến nâng cao với 4 phương pháp kinh điển: Price Action – Elliott, VSA, Wyckoff và ICT – SMC. Mỗi bài học gồm lý thuyết, vận dụng, ví dụ trực quan và bài tập.</p>
+            <p class="lead">Lộ trình từ cơ bản đến nâng cao với ${courses().length} phương pháp: Price Action – Elliott, VSA, Wyckoff, ICT – SMC và Order Flow – Footprint. Mỗi bài học gồm lý thuyết, vận dụng, ví dụ trực quan và bài tập.</p>
             <div class="hero-actions">
               <a class="btn btn-light" href="#/course/${cur.c.id}">${cur.st.done ? 'Học tiếp: ' + cur.c.title : 'Bắt đầu học ngay'}</a>
               <a class="btn btn-outline" href="#/courses">Xem tất cả khóa học</a>
@@ -132,7 +132,7 @@
       </section>
       <div class="container">
         <div class="stats">
-          <div class="stat"><b>4</b><span>Khóa học chuyên sâu</span></div>
+          <div class="stat"><b>${courses().length}</b><span>Khóa học chuyên sâu</span></div>
           <div class="stat"><b>${totalLessons}</b><span>Bài học theo lộ trình</span></div>
           <div class="stat"><b>${totalEx}</b><span>Bài tập thực hành</span></div>
           <div class="stat"><b>${pctAll}%</b><span>Tiến độ học của bạn</span></div>
@@ -165,7 +165,7 @@
         <div class="container">
           <div class="breadcrumb"><a href="#/">Trang chủ</a> / Khóa học</div>
           <h1>Tất cả khóa học</h1>
-          <p>4 phương pháp phân tích được sắp xếp thành lộ trình rõ ràng, từ dễ đến khó, từ cơ bản đến nâng cao.</p>
+          <p>${courses().length} phương pháp phân tích được sắp xếp thành lộ trình rõ ràng, từ dễ đến khó, từ cơ bản đến nâng cao.</p>
         </div>
       </section>
       <div class="container section"><div class="course-grid">${courses().map(courseCard).join('')}</div></div>`;

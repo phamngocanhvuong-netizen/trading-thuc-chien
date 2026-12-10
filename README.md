@@ -1,11 +1,12 @@
 # Mê Đầu Tư — Học trading bài bản
 
-Web app học trading với 4 khóa học, sắp xếp từ cơ bản đến nâng cao:
+Web app học trading với 5 khóa học, sắp xếp từ cơ bản đến nâng cao:
 
 - Price Action kết hợp Sóng Elliott
 - VSA (Volume Spread Analysis)
 - Phương pháp Wyckoff
 - ICT – SMC (Smart Money Concepts)
+- Order Flow – Footprint Chart
 
 Mỗi bài học gồm 4 phần: **Lý thuyết · Vận dụng · Ví dụ minh họa trên biểu đồ · Bài tập**.
 
@@ -20,7 +21,7 @@ Tiến độ học và đáp án bài tập được lưu ngay trên trình duy�
 ```
 index.html          Trang chính
 css/style.css       Giao diện
-js/chart.js         Vẽ biểu đồ nến + khối lượng (SVG)
+js/chart.js         Vẽ biểu đồ (SVG): nến, khối lượng, Delta/CVD, Volume Profile, Footprint
 js/app.js           Điều hướng, các trang, bài tập, tiến độ
 js/data/*-1.js, *-2.js   Nội dung gốc các khóa học
 js/data/*-3.js …         Bài học mới (chèn vào khóa qua TT_EXTRA)
