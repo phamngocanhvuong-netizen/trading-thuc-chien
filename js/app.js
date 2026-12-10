@@ -1,5 +1,5 @@
 /* ==========================================================
-   Trading Thực Chiến — Ứng dụng chính (SPA, điều hướng bằng hash)
+   Mê Đầu Tư — Ứng dụng chính (SPA, điều hướng bằng hash)
    Routes:
      #/                         Trang chủ
      #/courses                  Danh sách khóa học

@@ -1,16 +1,20 @@
 /* ==========================================================
-   Trading Thực Chiến — Giao diện chính
-   Màu chủ đạo: Xanh dương đậm + Trắng
+   Mê Đầu Tư — Giao diện chính
+   Bộ nhận diện Navy: navy #061A3D → #154CA0, chấm sky #6EB6FF, trắng
+   Chữ thương hiệu: Bahnschrift SemiBold (fallback Be Vietnam Pro)
    ========================================================== */
 :root {
-  --navy-900: #061A40;
+  --navy-900: #061A3D;
   --navy-800: #0A2A66;
-  --navy-700: #0B3B8C;
+  --navy-700: #154CA0;
   --blue-600: #1D4ED8;
   --blue-500: #2F6FE4;
   --blue-100: #E3ECFC;
   --blue-50:  #F3F7FE;
   --white:    #FFFFFF;
+  --sky:      #6EB6FF;
+  --sky-pale: #CDE2FF;
+  --font-brand: "Bahnschrift", "DIN Alternate", "Be Vietnam Pro", system-ui, sans-serif;
   --ink:      #0F1E3A;
   --ink-2:    #43506A;
   --muted:    #7A869E;
@@ -59,7 +63,7 @@ p { margin: 0 0 1em; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-size: 19px; }
 .brand:hover { text-decoration: none; }
 .brand-logo { display: flex; }
-.brand-name b { font-weight: 800; color: #9CC0FF; }
+.brand-name { font-family: var(--font-brand); font-weight: 600; font-stretch: 100%; letter-spacing: .2px; font-size: 21px; }
 .nav { display: flex; gap: 4px; }
 .nav a {
   color: rgba(255,255,255,.82); padding: 8px 14px; border-radius: 8px;
@@ -70,6 +74,8 @@ p { margin: 0 0 1em; }
 
 /* ---------- Footer ---------- */
 .footer { background: var(--white); border-top: 1px solid var(--line); margin-top: 48px; }
+.footer-inner b { font-family: var(--font-brand); font-weight: 600; color: var(--navy-800); }
+.footer .slogan { color: var(--muted); letter-spacing: .2px; }
 .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 18px 20px; font-size: 14px; color: var(--ink-2); }
 
 /* ---------- Buttons ---------- */
@@ -113,11 +119,11 @@ p { margin: 0 0 1em; }
 }
 .hero::after {
   content: ""; position: absolute; right: -120px; top: -80px; width: 520px; height: 520px;
-  background: radial-gradient(circle, rgba(47,111,228,.35), transparent 65%);
+  background: radial-gradient(circle, rgba(110,182,255,.28), transparent 65%);
 }
 .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
 .hero h1 { color: var(--white); font-size: 44px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 14px; }
-.hero h1 span { color: #9CC0FF; }
+.hero h1 span { color: var(--sky); }
 .hero p.lead { font-size: 18px; color: rgba(255,255,255,.85); max-width: 560px; }
 .hero-actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
 .hero-actions .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
