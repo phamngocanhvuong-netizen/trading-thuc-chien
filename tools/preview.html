@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Xem trước biểu đồ</title>
+<style>
+  body { font-family: "Be Vietnam Pro", Segoe UI, sans-serif; margin: 16px; background: #F3F7FE; color: #0F1E3A; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .c { background: #fff; border: 1px solid #E2E8F2; border-radius: 8px; padding: 8px; font-size: 12px; }
+  .c b { display: block; margin-bottom: 4px; }
+  .c svg { width: 100%; height: auto; display: block; }
+  h2 { margin: 24px 0 8px; }
+</style>
+</head>
+<body>
+<p>Dùng: tools/preview.html?c=price-action-elliott&amp;l=l9 (bỏ l để xem cả khóa; thêm &amp;only=new để chỉ xem nội dung bổ sung)</p>
+<div id="out"></div>
+<script src="../js/chart.js"></script>
+<script>
+  // Ghi lại nội dung bổ sung trước khi merge để có thể lọc "only=new"
+  const q = new URLSearchParams(location.search);
+  document.write(['courses','ict-smc-1','ict-smc-2','pa-elliott-1','pa-elliott-2','vsa-1','vsa-2','wyckoff-1','wyckoff-2']
+    .map((f) => `<script src="../js/data/${f}.js"><\/script>`).join(''));
+</script>
+<script>
+  // Nạp các file bổ sung theo đúng index.html
+  fetch('../index.html').then((r) => r.text()).then((h) => {
+    const extra = [...h.matchAll(/<script src="(js\/data\/[^"]+)"><\/script>/g)].map((m) => m[1])
+      .filter((s) => !/(courses|merge|-[12])\.js$/.test(s));
+    const load = (s) => new Promise((ok) => { const e = document.createElement('script'); e.src = '../' + s; e.onload = ok; document.body.appendChild(e); });
+    return extra.reduce((p, s) => p.then(() => load(s)), Promise.resolve()).then(() => {
+      const isNew = new WeakSet();
+      Object.values(window.TT_EXTRA || {}).forEach((x) => {
+        (x.lessons || []).forEach((l) => { (l.examples || []).forEach((e) => isNew.add(e)); (l.exercises || []).forEach((e) => isNew.add(e)); });
+        Object.values(x.add || {}).forEach((a) => { (a.examples || []).forEach((e) => isNew.add(e)); (a.exercises || []).forEach((e) => isNew.add(e)); });
+      });
+      return load('js/data/merge.js').then(() => isNew);
+    });
+  }).then((isNew) => {
+    const cid = q.get('c') || 'price-action-elliott', lid = q.get('l'), onlyNew = q.get('only') === 'new';
+    let html = '';
+    (window.TT_LESSONS[cid] || []).filter((l) => !lid || l.id === lid).forEach((l) => {
+      const items = [];
+      (l.examples || []).forEach((e, i) => { if (e.chart && (!onlyNew || isNew.has(e))) items.push([`VD ${i + 1}: ${e.title}`, e.chart]); });
+      (l.exercises || []).forEach((e, i) => { if (e.chart && (!onlyNew || isNew.has(e))) items.push([`Câu ${i + 1} (mức ${e.level}): ${e.q}`, e.chart]); });
+      if (!items.length) return;
+      html += `<h2>${l.id} · ${l.title}</h2><div class="grid">` +
+        items.map(([t, s]) => `<div class="c"><b>${t}</b>${TTChart.render(s)}</div>`).join('') + '</div>';
+    });
+    document.getElementById('out').innerHTML = html || 'Không có biểu đồ.';
+  });
+</script>
+</body>
+</html>

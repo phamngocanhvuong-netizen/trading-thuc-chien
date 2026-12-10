@@ -22,5 +22,11 @@ index.html          Trang chính
 css/style.css       Giao diện
 js/chart.js         Vẽ biểu đồ nến + khối lượng (SVG)
 js/app.js           Điều hướng, các trang, bài tập, tiến độ
-js/data/*.js        Nội dung các khóa học
+js/data/*-1.js, *-2.js   Nội dung gốc các khóa học
+js/data/*-3.js …         Bài học mới (chèn vào khóa qua TT_EXTRA)
+js/data/*-plus-*.js      Ví dụ & bài tập bổ sung cho bài đã có
+js/data/merge.js         Ghép nội dung bổ sung, sắp bài tập theo cấp độ, xáo thứ tự đáp án
+assets/                  Logo, favicon, ảnh chia sẻ (bộ nhận diện Mê Đầu Tư – Navy)
+tools/validate.js        Kiểm tra dữ liệu: node tools/validate.js
+tools/preview.html       Xem nhanh mọi biểu đồ của một khóa/bài
 ```
